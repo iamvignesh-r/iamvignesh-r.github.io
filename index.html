@@ -118,7 +118,7 @@
   .scene .sub { color: #9aa0a2; margin: 0 0 clamp(28px, 5vw, 56px); position: relative; }
   .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: linear-gradient(#1d2123, #151819); border-top: 1px solid #3a4043; }
   .doors { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: clamp(14px, 3vw, 44px); padding-bottom: 28px; flex-wrap: wrap; row-gap: 20px; }
-  .door { appearance: none; background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; cursor: pointer; width: clamp(104px, 17vw, 210px); text-align: center; }
+  .door { appearance: none; background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; cursor: pointer; width: clamp(96px, 13vw, 172px); text-align: center; }
   .door .frame { display: block; position: relative; width: 100%; aspect-ratio: 1 / 1.9; border-radius: 50% 50% 0 0 / 26.3% 26.3% 0 0; perspective: 800px; background: #0d0f10; box-shadow: 0 0 0 6px #394044; }
   .door .inside { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(110% 70% at 50% 100%, #ffd08a, #7a4f1e 50%, #17110a); }
   .door .leaf { position: absolute; inset: 0; border-radius: inherit; background: var(--c); transform-origin: left center; transition: transform .55s cubic-bezier(.3,.7,.2,1); backface-visibility: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), inset -14px 0 24px -10px rgba(0,0,0,.35); }
@@ -394,8 +394,9 @@
           <div class="doors" id="doors">
             <button class="door" type="button" data-room="ims-ps" style="--c:#2f6fd0"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">IMS</span><span class="handle"></span></span></span><span class="name"><b>Purchase &amp; Sales</b><span class="mono">Door 01</span></span></button>
             <button class="door" type="button" data-room="ims-bs" style="--c:#1a2230"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">IMS</span><span class="handle"></span></span></span><span class="name"><b>Batch &amp; Stock</b><span class="mono">Door 02</span></span></button>
-            <button class="door" type="button" data-room="poso" style="--c:#e8742a"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">AI</span><span class="handle"></span></span></span><span class="name"><b>PO to SO with AI</b><span class="mono">Door 03</span></span></button>
-            <button class="door" type="button" data-room="hrms" style="--c:#6fae82"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">HRMS</span><span class="handle"></span></span></span><span class="name"><b>HRMS</b><span class="mono">Door 04</span></span></button>
+            <button class="door" type="button" data-room="ims-int" style="--c:#2a8f9d"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">IMS</span><span class="handle"></span></span></span><span class="name"><b>Integrations &amp; SQL</b><span class="mono">Door 03</span></span></button>
+            <button class="door" type="button" data-room="poso" style="--c:#e8742a"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">AI</span><span class="handle"></span></span></span><span class="name"><b>PO to SO with AI</b><span class="mono">Door 04</span></span></button>
+            <button class="door" type="button" data-room="hrms" style="--c:#6fae82"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">HRMS</span><span class="handle"></span></span></span><span class="name"><b>HRMS</b><span class="mono">Door 05</span></span></button>
           </div>
         </div>
         <div class="room" id="room" hidden>
@@ -516,7 +517,7 @@
         <strong style="font-size:18px;letter-spacing:-.02em">Vignesh Pandian R</strong>
         <p class="muted" style="margin:10px 0 0;font-size:14.5px;max-width:30ch">Angular and .NET developer building ERP software.</p>
       </div>
-      <div><h4 class="mono muted">Work</h4><a href="#work">IMS: Purchase &amp; Sales</a><a href="#work">IMS: Batch &amp; Stock</a><a href="#work">PO to SO with AI</a><a href="#work">HRMS</a></div>
+      <div><h4 class="mono muted">Work</h4><a href="#work">IMS: Purchase &amp; Sales</a><a href="#work">IMS: Batch &amp; Stock</a><a href="#work">IMS: Integrations &amp; SQL</a><a href="#work">PO to SO with AI</a><a href="#work">HRMS</a></div>
       <div><h4 class="mono muted">Elsewhere</h4><a href="https://www.linkedin.com/in/vigneshpandian-r/" rel="me noopener">LinkedIn</a><a href="https://github.com/vikivk" rel="me noopener">GitHub</a><a href="Vignesh_Pandian_R_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
       <div><h4 class="mono muted">Contact</h4><a href="mailto:vigneshpandian041@gmail.com">vigneshpandian041@gmail.com</a><a href="tel:+919361406535">+91 93614 06535</a><span class="muted" style="font-size:14.5px">Chennai, Tamil Nadu</span></div>
     </div>
@@ -648,11 +649,15 @@
       { k: 'table', e: 'IMS · MenThee Technologies · 2026', t: 'Stock: verification and scrap', p: 'Physical Stock Verification and Scrap screens that change stock, with an approval workflow where the process needs one.', g: ['Angular 21', 'ASP.NET Core 8', 'T-SQL'] },
       { k: 'chart', e: 'IMS · MenThee Technologies · 2026', t: 'Production Planning', p: 'Production Planning screens, where the plan is approved before it feeds production orders.', g: ['Angular', 'SQL Server'] }
     ] },
-    poso: { n: '03', name: 'PO to SO with AI', c: '#e8742a', title: 'PO to SO with AI', lede: 'A customer\u2019s purchase order becomes a draft Sale Order, and a person checks it before it is sent.', cards: [
+    'ims-int': { n: '03', name: 'IMS · Integrations & SQL', c: '#2a8f9d', title: 'IMS: integrations and SQL', lede: 'How IMS talks to other systems, and how its database changes ship.', cards: [
+      { k: 'sync', e: 'IMS · MenThee Technologies · 2026', t: 'Zoho CRM integration', p: 'Transfer of CRM sales and sale returns to Zoho CRM, with a log of every transfer.', g: ['ASP.NET Core', 'Zoho API'] },
+      { k: 'sql', e: 'IMS · MenThee Technologies · 2026', t: 'SQL release scripts', p: 'Release scripts for my own features (menus, columns, procedures), across 8 repositories, through feature branches and pull requests.', g: ['T-SQL', 'Git'] }
+    ] },
+    poso: { n: '04', name: 'PO to SO with AI', c: '#e8742a', title: 'PO to SO with AI', lede: 'A customer\u2019s purchase order becomes a draft Sale Order, and a person checks it before it is sent.', cards: [
       { k: 'review', e: 'IMS · MenThee Technologies · 2026', t: 'AI reads the purchase order', p: 'A flow that reads a customer\u2019s purchase order with AI and drafts a Sale Order from it.', g: ['Django', 'AI', 'ASP.NET Core'] },
       { k: 'flow', e: 'IMS · MenThee Technologies · 2026', t: 'Review, then send', p: 'I added the review step: the draft opens on a Sale Order screen, a person checks and corrects it, then sends it to Sales.', g: ['Angular', 'ASP.NET Core'] }
     ] },
-    hrms: { n: '04', name: 'HRMS', c: '#6fae82', title: 'HRMS', lede: 'The people side: employees, leave, claims and attendance.', cards: [
+    hrms: { n: '05', name: 'HRMS', c: '#6fae82', title: 'HRMS', lede: 'The people side: employees, leave, claims and attendance.', cards: [
       { k: 'table', e: 'HRMS · MenThee Technologies · 2025', t: 'Employee management', p: 'Employee Management screens, built across Angular, the API and SQL.', g: ['Angular 21', 'ASP.NET Core 8', 'SQL Server'] },
       { k: 'flow', e: 'HRMS · MenThee Technologies · 2025', t: 'Leave and claims', p: 'Employee leave and claim requests, connected to approval workflows.', g: ['Angular 21', 'Workflow'] },
       { k: 'ledger', e: 'HRMS · MenThee Technologies · 2025', t: 'Attendance and NOC', p: 'Changes to the attendance and NOC features, from the screen down to the SQL.', g: ['Angular', 'REST API', 'T-SQL'] },
