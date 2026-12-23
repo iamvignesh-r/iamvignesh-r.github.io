@@ -390,13 +390,13 @@
         <div class="doors-view" id="doorsView">
           <p class="eyebrow mono" style="color:#8d9497">Work</p>
           <h2 class="sec-title">Magic happens behind the doors</h2>
-          <p class="sub">Two products and one AI flow that I work on. Open a door.</p>
+          <p class="sub">Two products, AI, automation and my earlier work. Open a door.</p>
           <div class="doors" id="doors">
-            <button class="door" type="button" data-room="ims-ps" style="--c:#2f6fd0"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">IMS</span><span class="handle"></span></span></span><span class="name"><b>Purchase &amp; Sales</b><span class="mono">Door 01</span></span></button>
-            <button class="door" type="button" data-room="ims-bs" style="--c:#1a2230"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">IMS</span><span class="handle"></span></span></span><span class="name"><b>Batch &amp; Stock</b><span class="mono">Door 02</span></span></button>
-            <button class="door" type="button" data-room="ims-int" style="--c:#2a8f9d"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">IMS</span><span class="handle"></span></span></span><span class="name"><b>Integrations &amp; SQL</b><span class="mono">Door 03</span></span></button>
-            <button class="door" type="button" data-room="poso" style="--c:#e8742a"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">AI</span><span class="handle"></span></span></span><span class="name"><b>PO to SO with AI</b><span class="mono">Door 04</span></span></button>
-            <button class="door" type="button" data-room="hrms" style="--c:#6fae82"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">HRMS</span><span class="handle"></span></span></span><span class="name"><b>HRMS</b><span class="mono">Door 05</span></span></button>
+            <button class="door" type="button" data-room="ims" style="--c:#2f6fd0"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">IMS</span><span class="handle"></span></span></span><span class="name"><b>IMS</b><span class="mono">Door 01</span></span></button>
+            <button class="door" type="button" data-room="hrms" style="--c:#6fae82"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">HRMS</span><span class="handle"></span></span></span><span class="name"><b>HRMS</b><span class="mono">Door 02</span></span></button>
+            <button class="door" type="button" data-room="ai" style="--c:#e8742a"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">AI</span><span class="handle"></span></span></span><span class="name"><b>AI</b><span class="mono">Door 03</span></span></button>
+            <button class="door" type="button" data-room="auto" style="--c:#1a2230"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">Auto</span><span class="handle"></span></span></span><span class="name"><b>Automation</b><span class="mono">Door 04</span></span></button>
+            <button class="door" type="button" data-room="earlier" style="--c:#2a8f9d"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">Earlier</span><span class="handle"></span></span></span><span class="name"><b>Earlier projects</b><span class="mono">Door 05</span></span></button>
           </div>
         </div>
         <div class="room" id="room" hidden>
@@ -517,7 +517,7 @@
         <strong style="font-size:18px;letter-spacing:-.02em">Vignesh Pandian R</strong>
         <p class="muted" style="margin:10px 0 0;font-size:14.5px;max-width:30ch">Angular and .NET developer building ERP software.</p>
       </div>
-      <div><h4 class="mono muted">Work</h4><a href="#work">IMS: Purchase &amp; Sales</a><a href="#work">IMS: Batch &amp; Stock</a><a href="#work">IMS: Integrations &amp; SQL</a><a href="#work">PO to SO with AI</a><a href="#work">HRMS</a></div>
+      <div><h4 class="mono muted">Work</h4><a href="#work">IMS</a><a href="#work">HRMS</a><a href="#work">AI</a><a href="#work">Automation</a><a href="#work">Earlier projects</a></div>
       <div><h4 class="mono muted">Elsewhere</h4><a href="https://www.linkedin.com/in/vigneshpandian-r/" rel="me noopener">LinkedIn</a><a href="https://github.com/vikivk" rel="me noopener">GitHub</a><a href="Vignesh_Pandian_R_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
       <div><h4 class="mono muted">Contact</h4><a href="mailto:vigneshpandian041@gmail.com">vigneshpandian041@gmail.com</a><a href="tel:+919361406535">+91 93614 06535</a><span class="muted" style="font-size:14.5px">Chennai, Tamil Nadu</span></div>
     </div>
@@ -639,29 +639,37 @@
   }
 
   var ROOMS = {
-    'ims-ps': { n: '01', name: 'IMS · Purchase & Sales', c: '#2f6fd0', title: 'IMS: purchase and sales', lede: 'The buying and selling screens of the inventory system, each built with its API and SQL.', cards: [
+    ims: { n: '01', name: 'IMS', c: '#2f6fd0', title: 'IMS: Inventory Management System', lede: 'The inventory system I build full stack: purchase, sales, batch, stock and the integrations around them.', cards: [
       { k: 'table', e: 'IMS · MenThee Technologies · 2026', t: 'Purchase', p: 'Purchase Request, purchase and receipt screens, and Material Shortage, which turns a shortage into purchase orders.', g: ['Angular 21', 'ASP.NET Core 8', 'SQL Server'] },
       { k: 'ledger', e: 'IMS · MenThee Technologies · 2026', t: 'Sales', p: 'Sale Order, sale return and invoice screens, plus the Dashboard and Reports.', g: ['Angular 21', 'REST API', 'T-SQL'] },
-      { k: 'flow', e: 'IMS · MenThee Technologies · 2026', t: 'Suppliers and products', p: 'Supplier and Product creation, moved to approval workflows: the record is approved first, then saved in one transaction.', g: ['Workflow', 'JWT'] }
-    ] },
-    'ims-bs': { n: '02', name: 'IMS · Batch & Stock', c: '#3c5a86', title: 'IMS: batch and stock', lede: 'What is made, what is on the shelf, and the checks in between.', cards: [
+      { k: 'query', e: 'IMS · MenThee Technologies · 2026', t: 'Suppliers and products', p: 'Supplier and Product creation, moved to approval workflows: the record is approved first, then saved in one transaction.', g: ['Workflow', 'JWT'] },
       { k: 'flow', e: 'IMS · MenThee Technologies · 2026', t: 'Batch: BMR (Batch Manufacturing Record)', p: 'A Process Designer where an admin defines steps, sub-steps and fields once, and operators fill one process sheet per product per batch. It handles step verification, blender and cone entries, and a photo taken when a process starts and when a step is verified.', g: ['Angular', 'ASP.NET Core', 'SQL Server'] },
       { k: 'table', e: 'IMS · MenThee Technologies · 2026', t: 'Stock: verification and scrap', p: 'Physical Stock Verification and Scrap screens that change stock, with an approval workflow where the process needs one.', g: ['Angular 21', 'ASP.NET Core 8', 'T-SQL'] },
-      { k: 'chart', e: 'IMS · MenThee Technologies · 2026', t: 'Production Planning', p: 'Production Planning screens, where the plan is approved before it feeds production orders.', g: ['Angular', 'SQL Server'] }
+      { k: 'chart', e: 'IMS · MenThee Technologies · 2026', t: 'Production Planning', p: 'Production Planning screens, where the plan is approved before it feeds production orders.', g: ['Angular', 'SQL Server'] },
+      { k: 'sync', e: 'IMS · MenThee Technologies · 2026', t: 'Zoho CRM integration', p: 'Transfer of CRM sales and sale returns to Zoho CRM, with a log of every transfer.', g: ['ASP.NET Core', 'Zoho API'] }
     ] },
-    'ims-int': { n: '03', name: 'IMS · Integrations & SQL', c: '#2a8f9d', title: 'IMS: integrations and SQL', lede: 'How IMS talks to other systems, and how its database changes ship.', cards: [
-      { k: 'sync', e: 'IMS · MenThee Technologies · 2026', t: 'Zoho CRM integration', p: 'Transfer of CRM sales and sale returns to Zoho CRM, with a log of every transfer.', g: ['ASP.NET Core', 'Zoho API'] },
-      { k: 'sql', e: 'IMS · MenThee Technologies · 2026', t: 'SQL release scripts', p: 'Release scripts for my own features (menus, columns, procedures), across 8 repositories, through feature branches and pull requests.', g: ['T-SQL', 'Git'] }
-    ] },
-    poso: { n: '04', name: 'PO to SO with AI', c: '#e8742a', title: 'PO to SO with AI', lede: 'A customer\u2019s purchase order becomes a draft Sale Order, and a person checks it before it is sent.', cards: [
-      { k: 'review', e: 'IMS · MenThee Technologies · 2026', t: 'AI reads the purchase order', p: 'A flow that reads a customer\u2019s purchase order with AI and drafts a Sale Order from it.', g: ['Django', 'AI', 'ASP.NET Core'] },
-      { k: 'flow', e: 'IMS · MenThee Technologies · 2026', t: 'Review, then send', p: 'I added the review step: the draft opens on a Sale Order screen, a person checks and corrects it, then sends it to Sales.', g: ['Angular', 'ASP.NET Core'] }
-    ] },
-    hrms: { n: '05', name: 'HRMS', c: '#6fae82', title: 'HRMS', lede: 'The people side: employees, leave, claims and attendance.', cards: [
+    hrms: { n: '02', name: 'HRMS', c: '#6fae82', title: 'HRMS', lede: 'The people side: employees, leave, claims and attendance.', cards: [
       { k: 'table', e: 'HRMS · MenThee Technologies · 2025', t: 'Employee management', p: 'Employee Management screens, built across Angular, the API and SQL.', g: ['Angular 21', 'ASP.NET Core 8', 'SQL Server'] },
       { k: 'flow', e: 'HRMS · MenThee Technologies · 2025', t: 'Leave and claims', p: 'Employee leave and claim requests, connected to approval workflows.', g: ['Angular 21', 'Workflow'] },
       { k: 'ledger', e: 'HRMS · MenThee Technologies · 2025', t: 'Attendance and NOC', p: 'Changes to the attendance and NOC features, from the screen down to the SQL.', g: ['Angular', 'REST API', 'T-SQL'] },
       { k: 'query', e: 'HRMS · MenThee Technologies · 2025', t: 'Loans, incentives and sign-in', p: 'Loan and incentive features, the new sign-in, and configurable form-field rules (dynamic forms).', g: ['JWT', 'Dynamic forms'] }
+    ] },
+    ai: { n: '03', name: 'AI', c: '#e8742a', title: 'AI', lede: 'Where AI does the first pass and a person stays in charge.', cards: [
+      { k: 'review', e: 'IMS · MenThee Technologies · 2026', t: 'PO to SO: AI reads the purchase order', p: 'A flow that reads a customer\u2019s purchase order with AI and drafts a Sale Order from it.', g: ['Django', 'AI', 'ASP.NET Core'] },
+      { k: 'flow', e: 'IMS · MenThee Technologies · 2026', t: 'PO to SO: review, then send', p: 'I added the review step: the draft opens on a Sale Order screen, a person checks and corrects it, then sends it to Sales.', g: ['Angular', 'ASP.NET Core'] },
+      { k: 'query', e: 'HRMS · MenThee Technologies · 2025', t: '\u201cAsk Me\u201d assistant', p: 'The Angular client of the in-app \u201cAsk Me\u201d assistant in HRMS.', g: ['Angular 21', 'AI'] }
+    ] },
+    auto: { n: '04', name: 'Automation', c: '#3c5a86', title: 'Automation', lede: 'Builds, database moves and SQL, done by scripts instead of by hand.', cards: [
+      { k: 'sync', e: 'Project · Nov 2026 to present', t: 'DataBridge: database migration', p: 'A web tool that moves one company\u2019s data from one set of four linked databases to another, using generated stored procedures that remap every ID and foreign key. It runs safety checks before each run, supports dry runs that roll back, and keeps a run history and audit trail.', g: ['Angular 21', 'ASP.NET Core 8', 'SQL Server', 'SqlBulkCopy'] },
+      { k: 'flow', e: 'MenThee Technologies · Nov 2026 to present', t: 'Build and deploy automation', p: 'GitHub Actions pipelines that build the Angular app and the .NET APIs and deploy them to IIS with a backup, a health check and a rollback, without disturbing other apps. They run automatically on internal servers, across several environments.', g: ['GitHub Actions', 'PowerShell', 'IIS'] },
+      { k: 'sql', e: 'IMS · MenThee Technologies · 2026', t: 'SQL automation: release scripts', p: 'Release scripts for my own features (menus, columns, procedures), across 8 repositories, through feature branches and pull requests.', g: ['T-SQL', 'Git'] }
+    ] },
+    earlier: { n: '05', name: 'Earlier projects', c: '#2a8f9d', title: 'Earlier projects', lede: 'Work from before MenThee: a billing application, a shop, and college projects.', cards: [
+      { k: 'ledger', e: 'PG Analytics · 2024 · part-time', t: 'Pharmacy billing modules', p: 'Built the Supplier Settlement, Daybook, Ledgers, Accounts and Reports modules of a pharmacy billing application in Angular.', g: ['Angular'] },
+      { k: 'shop', e: 'Personal project · 2024', t: 'Crackers Purchase Software', p: 'Admin and user sides. The buyer receives the order details by email, and stock updates after every purchase.', g: ['Angular', 'Node.js'] },
+      { k: 'table', e: 'College project · 2024', t: 'Swimming Competition System', p: 'State-level live project. Admin portal with events, schedules and participants split by school, college and age group. Category-wise and college-wise results, exported to PDF.', g: ['PHP'] },
+      { k: 'flow', e: 'College project · 2023', t: 'Online MCQ Test', p: 'Replaces a manual exam process and keeps the results stored for later access.', g: ['PHP'] },
+      { k: 'query', e: 'College project · 2024', t: 'Chatbot', p: 'Answers user questions and handles basic requests.', g: ['PHP'] }
     ] }
   };
 
