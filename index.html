@@ -279,7 +279,8 @@
   .cur-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid #ff6a3d; display: grid; place-items: center; transition: opacity .3s, width .3s cubic-bezier(.2,.8,.2,1), height .3s cubic-bezier(.2,.8,.2,1), margin .3s cubic-bezier(.2,.8,.2,1), background .3s; font: 600 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #fff; }
   .cur-on .cur-dot, .cur-on .cur-ring { opacity: 1; }
   .cur-ring.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(255,106,61,.16); }
-  .cur-ring.label { width: 78px; height: 78px; margin: -39px 0 0 -39px; background: #ff6a3d; }
+  .cur-ring.label { display: flex; align-items: center; width: auto; height: 36px; margin: 0; translate: -50% -50%; padding: 0 17px; border-radius: 99px; background: #efe9df; border: 0; box-shadow: 0 10px 24px rgba(0,0,0,.4); white-space: nowrap; font: 600 12.5px/1 var(--sans); letter-spacing: 0; text-transform: none; color: #1b1a18; }
+  html.cur-lab .cur-dot { opacity: 0 !important; }
   html.cur, html.cur * { cursor: none !important; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
@@ -358,7 +359,7 @@
   .floor::before { content: ""; position: absolute; left: 0; right: 0; top: -15px; height: 15px; background: linear-gradient(#46423d, #2c2926); border-top: 1px solid #6a655e; }
 
   /* physics rope with a wooden pull (24-12-2026): drawn on a canvas, simulated in JS */
-  .cordw { position: fixed; top: 0; right: -22px; width: 160px; height: 340px; z-index: 40; pointer-events: none; }
+  .cordw { position: fixed; top: 0; right: -22px; width: 320px; height: 340px; z-index: 40; pointer-events: none; }
   .cordw canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cord { position: absolute; left: 0; top: 0; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; background: none; border: 0; padding: 0; cursor: grab; pointer-events: auto; touch-action: none; }
   .cord.drag { cursor: grabbing; }
@@ -384,6 +385,86 @@
   [data-theme="light"] .rcard p { color: #50565a; }
   [data-theme="light"] .rcard .txt .mono { color: #7a7d7f; }
   [data-theme="light"] .scene .tags li { border-color: #cbc3b3; color: #4b5154; background: rgba(255,255,255,.55); }
+
+  /* hover colour spotlight on the hero photo (24-12-2026): the real colour portrait shows only around the pointer */
+  @property --hr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  .arch .pic { isolation: isolate; }
+  .arch .pic .clr { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; --hx: 50%; --hy: 40%;
+    -webkit-mask-image: radial-gradient(circle at var(--hx) var(--hy), #000 calc(var(--hr) * .58), transparent var(--hr));
+            mask-image: radial-gradient(circle at var(--hx) var(--hy), #000 calc(var(--hr) * .58), transparent var(--hr));
+    transition: --hr .55s cubic-bezier(.2,.9,.25,1.15); }
+  .arch .pic.hot .clr { --hr: 200px; }
+  @media (hover: none) { .arch .pic.hot .clr { --hr: 130px; } }
+  @media (prefers-reduced-motion: reduce) { .arch .pic .clr { transition: none; } }
+
+  /* walk through the door (24-12-2026): the door swings open, the view zooms into the doorway and the light washes over to the room */
+  .wash { position: absolute; inset: 0; z-index: 6; background: #fffaf0; opacity: 0; pointer-events: none; }
+  .door .frame { transition: filter .45s; }
+  .door .name { transition: opacity .4s; }
+  .door.opening .leaf { transform: rotateY(-86deg) !important; transition-duration: .55s; }
+  .door.opening .inside { background: radial-gradient(90% 80% at 50% 62%, #fffef9, #fff2d2 62%, #ffe0a0); box-shadow: 0 0 70px 24px rgba(255,243,214,.85); }
+  .doors.entering .door:not(.opening) .frame { filter: brightness(.38) saturate(.5); }
+  .doors.entering .door:not(.opening) .name { opacity: .2; }
+  .doors.entering .door.opening .name { opacity: .0; }
+  @media (hover: hover) { .doors:not(.entering):has(.door:hover) .door:not(:hover) .frame { filter: brightness(.62) saturate(.75); } }
+  .scene.walking { pointer-events: none; }
+  .scene.walking .doors-view, .scene.walking .floor { will-change: transform; }
+  .scene.walking .doors-view * { box-shadow: none !important; text-shadow: none !important; }
+
+  /* Work as a gallery wall (24-12-2026): full-width wall, big title, doors spread across; hover fades the others and lists what is behind */
+  .hov { display: none; }
+  @media (min-width: 900px) {
+    #work > .wrap { max-width: none; padding: 0; }
+    .scene { border-radius: 0; min-height: min(calc(100vh - 54px), 860px); display: flex; flex-direction: column; padding: clamp(48px, 7vw, 96px) max(var(--gutter), calc((100vw - 1280px) / 2 + var(--gutter))) 0; }
+    .doors-view { position: relative; flex: 1; display: flex; flex-direction: column; padding-bottom: 56px; }
+    .scene .eyebrow, .scene h2, .scene .sub { text-align: center; }
+    .scene h2 { font-size: clamp(40px, 5.3vw, 78px); letter-spacing: -.035em; line-height: 1; margin: 0 auto 14px; max-width: none; }
+    .scene .sub { margin-bottom: 0; }
+    .doors { margin-top: auto; padding: 0 1vw; gap: 0; justify-content: space-around; flex-wrap: nowrap; }
+    .door { width: clamp(120px, 13.4vw, 196px); }
+    .door .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+    .floor { height: 64px; }
+    .doors.settled .door { transition: opacity .4s ease, translate .6s ease; transition-delay: 0s; }
+    .doors.sin:has(.door:hover) .door:not(:hover), .doors.sin:has(.door:focus-visible) .door:not(:focus-visible) { opacity: .06; }
+    .doors { position: relative; }
+    .hov { display: block; position: absolute; z-index: 3; left: 3%; top: 44%; width: min(390px, 31%); opacity: 0; pointer-events: none; transform: translate(-16px, -50%); transition: opacity .35s, transform .55s cubic-bezier(.2,.8,.2,1); }
+    .hov.r { left: auto; right: 3%; transform: translate(16px, -50%); }
+    .doors:has(.door:hover) .hov, .doors:has(.door:focus-visible) .hov { opacity: 1; transform: translate(0, -50%); }
+    .doors.entering .hov { opacity: 0 !important; }
+    .hov h3 { margin: 0 0 8px; font-size: clamp(28px, 2.8vw, 40px); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; color: #f1ece4; }
+    .hov .tg { margin: 0 0 18px; font: 500 12px/1.55 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #b3a995; }
+    .hov ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+    .hov li { display: flex; gap: 11px; align-items: flex-start; font: 600 15.5px/1.35 var(--sans); color: #ece6dc; }
+    .hov li::before { content: ""; flex: none; width: 19px; height: 19px; margin-top: 1px; border-radius: 50%; background: #d8ccba url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.3 4.6-5' fill='none' stroke='%231d1b19' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat; }
+    [data-theme="light"] .hov h3 { color: #17191c; }
+    [data-theme="light"] .hov .tg { color: #6d675c; }
+    [data-theme="light"] .hov li { color: #25282a; }
+    [data-theme="light"] .hov li::before { background-color: #3a342b; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.3 4.6-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  }
+  /* warmer wall in dark mode, to match the gallery look */
+  :root[data-theme="dark"] .scene { background: #1d1b19; }
+  :root[data-theme="dark"] .scene::before { background: radial-gradient(60% 45% at 50% 0, rgba(255,236,205,.09), transparent 70%); }
+  :root[data-theme="dark"] .scene .sub { color: #a39a8a; }
+  :root[data-theme="dark"] .rcard { background: #292724; border-color: #3b3834; }
+  :root[data-theme="dark"] .rcard .vis { background: radial-gradient(80% 90% at 50% 0, color-mix(in srgb, var(--c) 36%, #211f1c), #1c1a18); border-bottom-color: #3b3834; }
+
+  /* Journey: coloured glows behind the year, one pair per entry, cross-fading as the entry changes (24-12-2026) */
+  #journey { position: relative; }
+  #journey > .wrap { position: relative; z-index: 1; }
+  .jglow { --ga: 1; position: sticky; top: 0; height: 100vh; width: 100vw; margin: 0 0 -100vh calc(50% - 50vw); z-index: 0; overflow: hidden; pointer-events: none;
+    -webkit-mask-image: linear-gradient(transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 12%, #000 88%, transparent 100%); }
+  [data-theme="light"] .jglow { --ga: .62; }
+  .jglow i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease;
+    background: radial-gradient(34% 52% at 21% 46%, rgb(var(--c1) / calc(.36 * var(--ga))), transparent 72%), radial-gradient(40% 50% at 94% 90%, rgb(var(--c2) / calc(.28 * var(--ga))), transparent 74%); }
+  .jglow i.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .jglow i { transition: none; } }
+
+  /* hero photo by theme (24-12-2026): dark = black and white, colour under the pointer; light = colour, black and white under the pointer. One image, filtered. */
+  .arch .pic img:not(.clr) { filter: grayscale(1) contrast(1.1); transition: filter .5s; }
+  [data-theme="light"] .arch .pic img:not(.clr) { filter: none; }
+  .arch .pic .clr { filter: none; transition: --hr .55s cubic-bezier(.2,.9,.25,1.15), filter .5s; }
+  [data-theme="light"] .arch .pic .clr { filter: grayscale(1) contrast(1.1); }
+  @media (prefers-reduced-motion: reduce) { .arch .pic .clr, .arch .pic img:not(.clr) { transition: none; } }
 </style>
 </head>
 <body>
@@ -424,7 +505,7 @@
           </div>
         </div>
         <div class="art rv" style="--d:.1s" aria-hidden="true">
-          <div class="arch"><span class="pic"><img src="photo.jpg" alt="Vignesh Pandian R" width="838" height="1558" decoding="async"></span></div>
+          <div class="arch"><span class="pic"><img src="photo-color.jpg" alt="Vignesh Pandian R" width="838" height="1558" decoding="async"><img class="clr" src="photo-color.jpg" alt="" width="838" height="1558" decoding="async" aria-hidden="true"></span></div>
           <div class="chip a"><small>Frontend</small>Angular 21</div>
           <div class="chip b"><small>Backend</small>ASP.NET Core 8</div>
           <div class="chip c"><small>Database</small>SQL Server</div>
@@ -455,6 +536,7 @@
             <button class="door" type="button" data-room="ai" style="--c:#a4532c"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">AI</span><span class="handle"></span></span></span><span class="name"><b>AI</b><span class="mono">Door 03</span></span></button>
             <button class="door" type="button" data-room="auto" style="--c:#4a3a45"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">Automation</span><span class="handle"></span></span></span><span class="name"><b>Automation</b><span class="mono">Door 04</span></span></button>
             <button class="door" type="button" data-room="earlier" style="--c:#2d6e72"><span class="frame"><span class="inside"></span><span class="leaf"><span class="plate">Earlier projects</span><span class="handle"></span></span></span><span class="name"><b>Earlier projects</b><span class="mono">Door 05</span></span></button>
+            <div class="hov" id="hov" aria-hidden="true"><h3></h3><p class="tg"></p><ul></ul></div>
           </div>
         </div>
         <div class="room" id="room" hidden>
@@ -469,12 +551,14 @@
           <div class="cards" id="roomCards"></div>
         </div>
         <div class="floor" aria-hidden="true"></div>
+        <div class="wash" id="wash" aria-hidden="true"></div>
       </div>
       <noscript><p class="muted">Work: 20+ ERP screens rebuilt in Angular, ASP.NET Core APIs with JWT, SQL release scripts, the BMR process designer, PO-SO Automation, dashboard and reports, Zoho CRM integration.</p></noscript>
     </div>
   </section>
 
   <section class="blk" id="journey" style="padding-top:0">
+    <div class="jglow" aria-hidden="true"><i class="on" style="--c1:59 110 168;--c2:214 122 66"></i><i style="--c1:74 111 165;--c2:122 106 168"></i><i style="--c1:60 141 138;--c2:59 110 168"></i><i style="--c1:107 127 168;--c2:192 136 74"></i><i style="--c1:176 134 74;--c2:91 115 144"></i></div>
     <div class="wrap">
       <div class="journey">
         <div class="j-left">
@@ -597,7 +681,7 @@
     var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'dark' ? '#17191c' : '#f3f0ea');
   }
   var cord = $('#cord'), cv = $('#cordcv'), cctx = cv.getContext('2d');
-  var CW = 160, CH = 340, AX = 80, AY = -8, N = 15, SL = window.innerWidth < 700 ? 8.5 : 12, TOTAL = N * SL, BEAD = 36;
+  var CW = 320, CH = 340, AX = 240, AY = -8, N = 15, SL = window.innerWidth < 700 ? 8.5 : 12, TOTAL = N * SL, BEAD = 36;
   var pts = [], inv = [], i0, dragId = null, offx = 0, offy = 0, stretch = 1, pulled = 0, moved = 0, skipClick = false;
   var running = false, quiet = 0, lastT = 0, mlx = null, mly = null, dpr = Math.min(window.devicePixelRatio || 1, 2);
   cv.width = CW * dpr; cv.height = CH * dpr; cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -777,6 +861,25 @@
     }, 3000);
   }
 
+  /* ---------- hero photo: colour spotlight that follows the pointer ---------- */
+  (function () {
+    var pic = document.querySelector('.arch .pic'); if (!pic) return;
+    var clr = pic.querySelector('.clr'), tx = 0, ty = 0, cx = 0, cy = 0, run = false, first = true;
+    function target(e) { var r = pic.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (first) { cx = tx; cy = ty; first = false; } }
+    function paint() { clr.style.setProperty('--hx', cx.toFixed(1) + 'px'); clr.style.setProperty('--hy', cy.toFixed(1) + 'px'); }
+    function loop() {
+      cx += (tx - cx) * (reduce ? 1 : .16); cy += (ty - cy) * (reduce ? 1 : .16); paint();
+      if (pic.classList.contains('hot') || Math.abs(tx - cx) > .3 || Math.abs(ty - cy) > .3) requestAnimationFrame(loop); else run = false;
+    }
+    function go() { if (!run) { run = true; requestAnimationFrame(loop); } }
+    var hideT = 0;
+    pic.addEventListener('pointerenter', function (e) { first = true; target(e); paint(); pic.classList.add('hot'); go(); });
+    pic.addEventListener('pointermove', function (e) { target(e); if (!pic.classList.contains('hot')) { first = true; target(e); paint(); pic.classList.add('hot'); } go(); });
+    pic.addEventListener('pointerleave', function () { pic.classList.remove('hot'); });
+    pic.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch') return; clearTimeout(hideT); first = true; target(e); paint(); pic.classList.add('hot'); go(); });
+    pic.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') hideT = setTimeout(function () { pic.classList.remove('hot'); }, 1100); });
+  })();
+
   /* ---------- doors and rooms ---------- */
   function mock(kind) {
     var s = '<svg viewBox="0 0 220 150" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">';
@@ -873,37 +976,96 @@
 
   var doorsView = $('#doorsView'), room = $('#room'), lastDoor = null;
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  var wash = $('#wash'), scene = document.querySelector('.scene'), floorEl = scene.querySelector('.floor'), walking = false;
+  function fillRoom(d) {
+    $('#roomEyebrow').textContent = 'Door ' + d.n + ' · ' + d.name;
+    $('#roomTitle').textContent = d.title;
+    $('#roomLede').textContent = d.lede;
+    $('#roomCards').innerHTML = d.cards.map(function (c) {
+      return '<article class="rcard" style="--c:' + d.c + '"><div class="vis">' + mock(c.k) + '</div><div class="txt"><p class="mono">' + esc(c.e) + '</p><h4>' + esc(c.t) + '</h4><p>' + esc(c.p) + '</p><ul class="tags">' + c.g.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></article>';
+    }).join('');
+  }
   function openRoom(id, btn) {
-    var d = ROOMS[id]; if (!d) return;
+    var d = ROOMS[id]; if (!d || walking) return;
     lastDoor = btn;
     function show() {
-      $('#roomEyebrow').textContent = 'Door ' + d.n + ' · ' + d.name;
-      $('#roomTitle').textContent = d.title;
-      $('#roomLede').textContent = d.lede;
-      $('#roomCards').innerHTML = d.cards.map(function (c) {
-        return '<article class="rcard" style="--c:' + d.c + '"><div class="vis">' + mock(c.k) + '</div><div class="txt"><p class="mono">' + esc(c.e) + '</p><h4>' + esc(c.t) + '</h4><p>' + esc(c.p) + '</p><ul class="tags">' + c.g.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></article>';
-      }).join('');
+      fillRoom(d);
       doorsView.hidden = true; room.hidden = false;
-      btn.classList.remove('opening');
-      $('#work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      btn.classList.remove('opening'); $('#doors').classList.remove('entering');
+      $('#work').scrollIntoView({ behavior: 'auto', block: 'start' });
       $('#roomTitle').focus({ preventScroll: true });
     }
-    if (reduce) show(); else { btn.classList.add('opening'); setTimeout(show, 520); }
+    if (reduce || !wash.animate) { show(); return; }
+    walking = true; scene.classList.add('walking');
+    var fr = btn.querySelector('.frame'), fb = fr.getBoundingClientRect();
+    if (fb.top < 80 || fb.bottom > window.innerHeight - 20) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var cx = fb.left + fb.width / 2, cy = fb.top + fb.height * .5, anims = [];
+    function org(el) { var r = el.getBoundingClientRect(); return (cx - r.left).toFixed(1) + 'px ' + (cy - r.top).toFixed(1) + 'px'; }
+    btn.classList.add('opening'); $('#doors').classList.add('entering');
+    setTimeout(function () {
+      [doorsView, floorEl].forEach(function (el) {
+        var r = el.getBoundingClientRect(); el.style.transformOrigin = (fb.left + fb.width / 2 - r.left).toFixed(1) + 'px ' + (fb.top + fb.height * .5 - r.top).toFixed(1) + 'px';
+        anims.push(el.animate([{ transform: 'scale(1)' }, { transform: 'scale(7)' }], { duration: 950, easing: 'cubic-bezier(.6,.02,.9,.45)', fill: 'forwards' }));
+      });
+      wash.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 950, easing: 'ease-in', fill: 'forwards' });
+    }, 260);
+    setTimeout(function () {
+      show();
+      anims.forEach(function (a) { a.cancel(); });
+      doorsView.style.transformOrigin = ''; floorEl.style.transformOrigin = '';
+      var out = wash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' });
+      wash.getAnimations().forEach(function (a) { if (a !== out) a.cancel(); });
+      wash.style.opacity = 0;
+      out.onfinish = function () { walking = false; scene.classList.remove('walking'); };
+    }, 260 + 950 + 40);
   }
   function closeRoom() {
-    room.hidden = true; doorsView.hidden = false;
-    $('#work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (lastDoor) lastDoor.focus({ preventScroll: true });
+    if (walking) return;
+    function back() {
+      room.hidden = true; doorsView.hidden = false;
+      $('#work').scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (lastDoor) lastDoor.focus({ preventScroll: true });
+    }
+    if (reduce || !wash.animate) { back(); return; }
+    walking = true; scene.classList.add('walking');
+    var inn = wash.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+    inn.onfinish = function () {
+      back(); inn.cancel(); wash.style.opacity = 0;
+      var out = wash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+      out.onfinish = function () { walking = false; scene.classList.remove('walking'); };
+    };
   }
   document.querySelectorAll('.door').forEach(function (b) { b.addEventListener('click', function () { openRoom(b.getAttribute('data-room'), b); }); });
   $('#back').addEventListener('click', closeRoom);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !room.hidden) closeRoom(); });
 
+  /* ---------- gallery hover: fade the other doors and list what is behind this one ---------- */
+  (function () {
+    var hov = $('#hov'), doorsEl = $('#doors');
+    setTimeout(function () { doorsEl.classList.add('settled'); }, 2600);
+    function showFor(door) {
+      if (window.innerWidth < 900) return;
+      var d = ROOMS[door.getAttribute('data-room')]; if (!d) return;
+      hov.querySelector('h3').textContent = d.name;
+      hov.querySelector('.tg').textContent = d.lede;
+      hov.querySelector('ul').innerHTML = d.cards.slice(0, 6).map(function (c) { return '<li>' + esc(c.t) + '</li>'; }).join('');
+      var r = door.getBoundingClientRect();
+      hov.classList.toggle('r', r.left + r.width / 2 < window.innerWidth / 2);
+    }
+    /* visibility is pure CSS (:has(.door:hover)), so it can never get stuck after a scroll; JS only fills the content */
+    doorsEl.querySelectorAll('.door').forEach(function (b) {
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') showFor(b); });
+      b.addEventListener('mouseover', function () { showFor(b); });
+      b.addEventListener('focus', function () { showFor(b); });
+    });
+  })();
+
   /* ---------- journey: the year follows the entry in view ---------- */
   var entries = Array.prototype.slice.call(document.querySelectorAll('.entry'));
-  var yearEl = $('#year'), cur = '2026';
+  var yearEl = $('#year'), cur = '2026', glows = Array.prototype.slice.call(document.querySelectorAll('.jglow i'));
   function setYear(i) {
     entries.forEach(function (e, n) { e.classList.toggle('on', n === i); });
+    glows.forEach(function (g, n) { g.classList.toggle('on', n === i); });
     var y = entries[i].getAttribute('data-year');
     $('#yearCount').textContent = '0' + (i + 1) + ' / 0' + entries.length;
     $('#progBar').style.width = ((i + 1) / entries.length * 100) + '%';
@@ -1103,9 +1265,9 @@
   function curState(t) {
     if (!t || !t.closest) return;
     var door = t.closest('.door'), hot = t.closest('a, button, .pill, [data-copy], .cord, .chip');
-    ring.classList.toggle('label', !!door);
+    ring.classList.toggle('label', !!door); root.classList.toggle('cur-lab', !!door);
     ring.classList.toggle('big', !door && !!hot);
-    ring.textContent = door ? 'Enter' : '';
+    ring.textContent = door ? 'Click to enter' : '';
   }
   if (fine) {
     dot = document.createElement('div'); dot.className = 'cur-dot';
