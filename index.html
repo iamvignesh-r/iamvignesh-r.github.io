@@ -66,11 +66,6 @@
     .clock { display: none; }
   }
 
-  /* pull cord */
-  .cord { position: fixed; top: 0; right: clamp(14px, 2.6vw, 34px); z-index: 40; width: 30px; height: calc(78px + var(--pull, 0px)); background: none; border: 0; padding: 0; cursor: grab; touch-action: none; transition: height .45s cubic-bezier(.3,1.9,.5,1); }
-  .cord.drag { transition: none; cursor: grabbing; }
-  .cord .string { position: absolute; left: 14px; top: 0; bottom: 8px; width: 2px; background: var(--ink); opacity: .7; }
-  .cord .bead { position: absolute; left: 7px; bottom: 0; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd9a0, #e8742a 70%); box-shadow: 0 3px 8px rgba(0,0,0,.35); }
 
   /* buttons */
   .pill { display: inline-flex; align-items: center; gap: 16px; padding: 6px 6px 6px 22px; border-radius: 99px; background: var(--pill); color: var(--pillink); text-decoration: none; font-weight: 700; font-size: 14.5px; border: 0; cursor: pointer; font-family: inherit; transition: transform .2s; }
@@ -88,15 +83,15 @@
   .hero h1 { font-size: clamp(40px, 6.6vw, 92px); font-weight: 700; line-height: 1.02; }
   .hero h1 .gray { color: var(--muted); display: block; font-weight: 600; }
   /* spiral flip pad (24-12-2026) */
-  .notebook { position: relative; display: inline-block; margin: 40px 0 38px; transform: rotate(-1.6deg); font-size: clamp(26px, 4.4vw, 58px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; color: #101010; }
+  .notebook { position: relative; display: inline-block; margin: 34px 0 32px; transform: rotate(-1.6deg); font-size: clamp(22px, 3vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; color: #101010; }
   .nb-page { position: relative; display: grid; perspective: 1100px; border-radius: 14px; background: #f4f1ea; box-shadow: 0 5px 0 #ddd7cc, 0 9px 0 #cbc4b7, 0 11px 0 #b9b2a4, 14px 18px 0 rgba(0,0,0,.55), 0 24px 40px rgba(0,0,0,.35); }
   [data-theme="light"] .nb-page { box-shadow: 0 5px 0 #ddd7cc, 0 9px 0 #cbc4b7, 0 11px 0 #b9b2a4, 12px 16px 0 rgba(20,20,20,.28), 0 24px 36px rgba(20,20,20,.16); }
-  .nb-lf { grid-area: 1 / 1; padding: 34px 44px 30px 34px; border-radius: 14px; background: linear-gradient(180deg, #e9e5db 0, #f6f3ec 26%, #f4f1ea 100%); white-space: nowrap; transform-origin: 50% 0; backface-visibility: hidden; }
-  .nb-size { grid-area: 1 / 1; visibility: hidden; padding: 34px 44px 30px 34px; height: 0; overflow: hidden; white-space: nowrap; }
+  .nb-lf { grid-area: 1 / 1; padding: 24px 32px 22px 26px; border-radius: 14px; background: linear-gradient(180deg, #e9e5db 0, #f6f3ec 26%, #f4f1ea 100%); white-space: nowrap; transform-origin: 50% 0; backface-visibility: hidden; }
+  .nb-size { grid-area: 1 / 1; visibility: hidden; padding: 24px 32px 22px 26px; height: 0; overflow: hidden; white-space: nowrap; }
   .nb-top { position: relative; z-index: 2; }
-  .nb-rings { position: absolute; z-index: 5; left: 26px; right: 26px; top: -17px; display: flex; justify-content: space-between; pointer-events: none; }
-  .nb-rings i { width: 10px; height: 32px; border-radius: 6px; background: linear-gradient(90deg, #7d7d7d, #fdfdfd 42%, #a9a9a9 70%, #6d6d6d); box-shadow: 0 3px 5px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.18); }
-  .nb-count { position: absolute; z-index: 6; right: 18px; bottom: 9px; font: 500 11px/1 var(--mono, "JetBrains Mono", monospace); letter-spacing: .08em; color: #8a857b; }
+  .nb-rings { position: absolute; z-index: 5; left: 20px; right: 20px; top: -14px; display: flex; justify-content: space-between; pointer-events: none; }
+  .nb-rings i { width: 8px; height: 26px; border-radius: 6px; background: linear-gradient(90deg, #7d7d7d, #fdfdfd 42%, #a9a9a9 70%, #6d6d6d); box-shadow: 0 3px 5px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.18); }
+  .nb-count { position: absolute; z-index: 6; right: 14px; bottom: 6px; font: 500 10px/1 var(--mono, "JetBrains Mono", monospace); letter-spacing: .08em; color: #8a857b; }
   .cta { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
 
   .art { position: relative; min-height: 420px; display: grid; place-items: center; }
@@ -362,19 +357,40 @@
   .door .name b { color: #f1ece4; }
   .floor::before { content: ""; position: absolute; left: 0; right: 0; top: -15px; height: 15px; background: linear-gradient(#46423d, #2c2926); border-top: 1px solid #6a655e; }
 
-  /* rope cord with a wooden pull */
-  .cord .string { left: 12px; width: 6px; opacity: 1; border-radius: 3px; background: repeating-linear-gradient(-58deg, #e7d9ba 0 2px, #8e7d58 2px 4px); box-shadow: 0 0 0 .6px rgba(60,40,10,.5); }
-  .cord .bead { left: 5px; bottom: -8px; width: 20px; height: 32px; border-radius: 50% 50% 50% 50% / 34% 34% 66% 66%;
-    background: repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px), linear-gradient(90deg, #44240f, #9a5e36 42%, #6d3c20 75%, #3d2010);
-    box-shadow: 0 7px 10px rgba(0,0,0,.4), inset 0 -4px 6px rgba(0,0,0,.35); }
-  .cord .bead::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 8px; margin-left: -5px; border-radius: 2px; background: linear-gradient(90deg, #8a6420, #f1d98f 45%, #a87a2a); box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  /* physics rope with a wooden pull (24-12-2026): drawn on a canvas, simulated in JS */
+  .cordw { position: fixed; top: 0; right: -22px; width: 160px; height: 340px; z-index: 40; pointer-events: none; }
+  .cordw canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cord { position: absolute; left: 0; top: 0; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; background: none; border: 0; padding: 0; cursor: grab; pointer-events: auto; touch-action: none; }
+  .cord.drag { cursor: grabbing; }
+  .cord:focus-visible { outline: 2px solid #ff6a3d; outline-offset: -4px; }
+
+  /* Work section follows the theme (24-12-2026): a light wall and light room cards in light mode */
+  .scene, .rcard, .rcard .vis, .floor, .back { transition: background-color .5s, border-color .5s, color .5s; }
+  [data-theme="light"] .scene { background: #e7e1d5; color: #1d1f21; box-shadow: inset 0 0 0 1px #d6cfc1; }
+  [data-theme="light"] .scene::before { background: radial-gradient(70% 50% at 50% 0, rgba(255,255,255,.75), transparent 70%); }
+  [data-theme="light"] .scene h2 { color: #17191c; }
+  [data-theme="light"] .scene .sub { color: #62676a; }
+  [data-theme="light"] .floor { background: linear-gradient(#cdbfa8, #b3a68f); border-top: 1px solid #a89a82; }
+  [data-theme="light"] .floor::before { background: linear-gradient(#efe9dd, #d8d0c0); border-top: 1px solid #f7f3ea; box-shadow: 0 1px 0 #b9ae9a; }
+  [data-theme="light"] .door .name b { color: #1d1f21; }
+  [data-theme="light"] .door .name span { color: #6d675c; }
+  [data-theme="light"] .room-head p { color: #5a6063; }
+  [data-theme="light"] .back { border-color: #c2baa9; background: rgba(0,0,0,.04); color: #1d1f21; }
+  [data-theme="light"] .back:hover { background: rgba(0,0,0,.09); }
+  [data-theme="light"] .rcard { background: #fbf9f4; border-color: #d9d2c4; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 8px 22px rgba(60,45,20,.07); }
+  [data-theme="light"] .rcard .vis { background: radial-gradient(80% 90% at 50% 0, color-mix(in srgb, var(--c) 26%, #f6f2e9), #ece6da); color: #3a3f42; border-bottom-color: #d9d2c4; }
+  [data-theme="light"] .rcard .txt .mono { color: #7a7d7f; }
+  [data-theme="light"] .rcard h4 { color: #17191c; }
+  [data-theme="light"] .rcard p { color: #50565a; }
+  [data-theme="light"] .rcard .txt .mono { color: #7a7d7f; }
+  [data-theme="light"] .scene .tags li { border-color: #cbc3b3; color: #4b5154; background: rgba(255,255,255,.55); }
 </style>
 </head>
 <body>
 
 <div id="intro" aria-hidden="true"><span class="dot"></span><span class="name chrome"></span></div>
 
-<button class="cord" id="cord" type="button" aria-label="Pull the cord to switch between light and dark theme"><span class="string"></span><span class="bead"></span></button>
+<div class="cordw" id="cordw"><canvas id="cordcv" aria-hidden="true"></canvas><button class="cord" id="cord" type="button" aria-label="Pull the cord to switch between light and dark theme"></button></div>
 
 <header class="site">
   <div class="wrap">
@@ -580,22 +596,152 @@
     try { localStorage.setItem('theme', t); } catch (e) {}
     var m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'dark' ? '#17191c' : '#f3f0ea');
   }
-  var cord = $('#cord'), y0 = 0, dragging = false, maxDy = 0;
-  cord.addEventListener('pointerdown', function (e) { dragging = true; maxDy = 0; y0 = e.clientY; cord.classList.add('drag'); cord.setPointerCapture(e.pointerId); });
-  cord.addEventListener('pointermove', function (e) {
-    if (!dragging) return;
-    var dy = Math.max(0, Math.min(46, e.clientY - y0));
-    maxDy = Math.max(maxDy, dy);
-    cord.style.setProperty('--pull', dy + 'px');
-  });
-  function release() { if (!dragging) return; dragging = false; cord.classList.remove('drag'); cord.style.setProperty('--pull', '0px'); }
-  cord.addEventListener('pointerup', release);
-  cord.addEventListener('pointercancel', function () { maxDy = 99; release(); });
+  var cord = $('#cord'), cv = $('#cordcv'), cctx = cv.getContext('2d');
+  var CW = 160, CH = 340, AX = 80, AY = -8, N = 15, SL = window.innerWidth < 700 ? 8.5 : 12, TOTAL = N * SL, BEAD = 36;
+  var pts = [], inv = [], i0, dragId = null, offx = 0, offy = 0, stretch = 1, pulled = 0, moved = 0, skipClick = false;
+  var running = false, quiet = 0, lastT = 0, mlx = null, mly = null, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = CW * dpr; cv.height = CH * dpr; cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (i0 = 0; i0 <= N; i0++) { pts.push({ x: AX, y: AY + i0 * SL, px: AX, py: AY + i0 * SL }); inv.push(i0 === 0 ? 0 : (i0 === N ? .32 : 1)); }
+  if (!reduce) for (i0 = 1; i0 <= N; i0++) pts[i0].px = pts[i0].x - 3.2 * (i0 / N);   /* a small swing as the page opens */
+  function toggleTheme() { setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+  function physics() {
+    var i, it, a, b, dx, dy, d, diff, wa, wb, l = SL * stretch, p, vx, vy;
+    for (i = 1; i <= N; i++) {
+      p = pts[i]; vx = (p.x - p.px) * .991; vy = (p.y - p.py) * .991;
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + .62;
+    }
+    for (it = 0; it < 16; it++) {
+      if (dragId !== null) { pts[N].x = tx; pts[N].y = ty; }
+      for (i = 0; i < N; i++) {
+        a = pts[i]; b = pts[i + 1];
+        dx = b.x - a.x; dy = b.y - a.y; d = Math.sqrt(dx * dx + dy * dy) || .0001;
+        diff = (d - l) / d;
+        wa = inv[i]; wb = (dragId !== null && i + 1 === N) ? 0 : inv[i + 1];
+        if (wa + wb === 0) continue;
+        a.x += dx * diff * wa / (wa + wb); a.y += dy * diff * wa / (wa + wb);
+        b.x -= dx * diff * wb / (wa + wb); b.y -= dy * diff * wb / (wa + wb);
+      }
+    }
+    if (dragId === null && stretch > 1) { stretch += (1 - stretch) * .22; if (stretch < 1.002) stretch = 1; }
+  }
+  var tx = 0, ty = 0;
+  function bead() {
+    var e = pts[N], f = pts[N - 2], ux = e.x - f.x, uy = e.y - f.y, m = Math.sqrt(ux * ux + uy * uy) || 1;
+    return { x: e.x, y: e.y, ux: ux / m, uy: uy / m };
+  }
+  function draw() {
+    var c = cctx, i, j, t, dense = [], q0, q1, q2, q3, t2, t3, x, y, n = pts.length;
+    c.clearRect(0, 0, CW, CH);
+    for (i = 0; i < N; i++) {
+      q0 = pts[Math.max(i - 1, 0)]; q1 = pts[i]; q2 = pts[i + 1]; q3 = pts[Math.min(i + 2, N)];
+      for (j = 0; j < 4; j++) {
+        t = j / 4; t2 = t * t; t3 = t2 * t;
+        x = .5 * ((2 * q1.x) + (-q0.x + q2.x) * t + (2 * q0.x - 5 * q1.x + 4 * q2.x - q3.x) * t2 + (-q0.x + 3 * q1.x - 3 * q2.x + q3.x) * t3);
+        y = .5 * ((2 * q1.y) + (-q0.y + q2.y) * t + (2 * q0.y - 5 * q1.y + 4 * q2.y - q3.y) * t2 + (-q0.y + 3 * q1.y - 3 * q2.y + q3.y) * t3);
+        dense.push([x, y]);
+      }
+    }
+    dense.push([pts[N].x, pts[N].y]);
+    function trace() { c.beginPath(); c.moveTo(dense[0][0], dense[0][1]); for (var k = 1; k < dense.length; k++) c.lineTo(dense[k][0], dense[k][1]); }
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.save(); c.shadowColor = 'rgba(0,0,0,.38)'; c.shadowBlur = 7; c.shadowOffsetX = 3; c.shadowOffsetY = 2;
+    trace(); c.strokeStyle = '#3d2f16'; c.lineWidth = 8; c.stroke(); c.restore();
+    trace(); c.strokeStyle = '#d6c59d'; c.lineWidth = 6; c.stroke();
+    var acc = 0, step = 2.7, px0 = dense[0][0], py0 = dense[0][1], k, sx, sy, len, tX, tY, nX, nY;
+    c.strokeStyle = 'rgba(96,74,36,.78)'; c.lineWidth = 1.4; c.lineCap = 'butt'; c.beginPath();
+    for (k = 1; k < dense.length; k++) {
+      sx = dense[k][0] - px0; sy = dense[k][1] - py0; len = Math.sqrt(sx * sx + sy * sy);
+      if (len < .001) continue;
+      tX = sx / len; tY = sy / len; nX = -tY; nY = tX;
+      acc += len;
+      if (acc >= step) {
+        acc = 0;
+        c.moveTo(dense[k][0] - nX * 3 - tX * 1.5, dense[k][1] - nY * 3 - tY * 1.5);
+        c.lineTo(dense[k][0] + nX * 3 + tX * 1.5, dense[k][1] + nY * 3 + tY * 1.5);
+      }
+      px0 = dense[k][0]; py0 = dense[k][1];
+    }
+    c.stroke();
+    var bd = bead(), g;
+    c.save(); c.translate(bd.x, bd.y); c.rotate(Math.atan2(bd.uy, bd.ux) - Math.PI / 2);
+    g = c.createLinearGradient(-7, 0, 7, 0); g.addColorStop(0, '#8a6420'); g.addColorStop(.45, '#f4dd96'); g.addColorStop(1, '#a37526');
+    c.fillStyle = g; c.beginPath(); c.moveTo(-6.5, -2); c.lineTo(6.5, -2); c.lineTo(8, 10); c.lineTo(-8, 10); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(60,40,5,.5)'; c.lineWidth = 1; c.stroke();
+    c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowBlur = 12; c.shadowOffsetX = 4; c.shadowOffsetY = 6;
+    c.beginPath(); c.moveTo(-6, 10); c.bezierCurveTo(-8, 22, -16, 30, -16, 43); c.bezierCurveTo(-16, 56, -8, 64, 0, 64); c.bezierCurveTo(8, 64, 16, 56, 16, 43); c.bezierCurveTo(16, 30, 8, 22, 6, 10); c.closePath();
+    g = c.createLinearGradient(-16, 0, 16, 0); g.addColorStop(0, '#3a1d0d'); g.addColorStop(.4, '#a8683b'); g.addColorStop(.75, '#6d3c20'); g.addColorStop(1, '#341a0b');
+    c.fillStyle = g; c.fill(); c.restore();
+    c.save(); c.clip();
+    c.strokeStyle = 'rgba(0,0,0,.16)'; c.lineWidth = 1;
+    for (k = -15; k <= 15; k += 3.2) { c.beginPath(); c.moveTo(k * .45, 10); c.quadraticCurveTo(k * 1.15, 40, k * .72, 64); c.stroke(); }
+    g = c.createRadialGradient(-6, 32, 1, -6, 32, 17); g.addColorStop(0, 'rgba(255,232,185,.6)'); g.addColorStop(1, 'rgba(255,232,185,0)');
+    c.fillStyle = g; c.fillRect(-20, 10, 40, 56);
+    g = c.createLinearGradient(0, 10, 0, 64); g.addColorStop(.55, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.38)');
+    c.fillStyle = g; c.fillRect(-20, 10, 40, 56);
+    c.restore();
+    c.restore();
+    cord.style.transform = 'translate(' + (bd.x + bd.ux * BEAD).toFixed(1) + 'px,' + (bd.y + bd.uy * BEAD).toFixed(1) + 'px)';
+  }
+  function wake() { if (running) { quiet = 0; return; } running = true; quiet = 0; lastT = performance.now(); requestAnimationFrame(loop); }
+  function loop(now) {
+    var steps = Math.max(1, Math.min(3, Math.round((now - lastT) / 16.7))), s0, kin = 0, i;
+    lastT = now;
+    for (s0 = 0; s0 < steps; s0++) physics();
+    for (i = 1; i <= N; i++) kin += Math.abs(pts[i].x - pts[i].px) + Math.abs(pts[i].y - pts[i].py);
+    draw();
+    if (dragId === null && kin < .05 && stretch === 1) quiet++; else quiet = 0;
+    if (quiet > 40) { running = false; return; }
+    requestAnimationFrame(loop);
+  }
+  function local(e) { var r = $('#cordw').getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  draw();
+  if (!reduce) {
+    wake();
+    window.addEventListener('pointermove', function (e) {
+      if (dragId !== null) return;
+      var q = local(e), i, p, d, f, vx, vy;
+      if (mlx !== null && q.x > -30 && q.x < CW + 30 && q.y < CH) {
+        vx = q.x - mlx; vy = q.y - mly;
+        for (i = 1; i <= N; i++) {
+          p = pts[i]; d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 26) { f = (1 - d / 26) * .5; p.x += Math.max(-6, Math.min(6, vx * f)); p.y += Math.max(-5, Math.min(5, vy * f * .4)); wake(); }
+        }
+      }
+      mlx = q.x; mly = q.y;
+    }, { passive: true });
+    cord.addEventListener('pointerdown', function (e) {
+      var q = local(e), bd = bead();
+      dragId = e.pointerId; moved = 0; pulled = 0; skipClick = false;
+      offx = bd.x + bd.ux * BEAD - q.x; offy = bd.y + bd.uy * BEAD - q.y;
+      tx = bd.x; ty = bd.y; cord.classList.add('drag'); cord.setPointerCapture(e.pointerId); wake();
+    });
+    cord.addEventListener('pointermove', function (e) {
+      if (dragId !== e.pointerId) return;
+      var q = local(e), dx, dy, d, max = TOTAL * 1.3;
+      dx = q.x + offx - AX; dy = q.y + offy - AY - BEAD; d = Math.sqrt(dx * dx + dy * dy);
+      if (d > max) { dx *= max / d; dy *= max / d; d = max; }
+      if (dy < 20) dy = 20;
+      tx = AX + dx; ty = AY + dy; stretch = Math.max(1, d / TOTAL); pulled = Math.max(0, d - TOTAL);
+      moved = Math.max(moved, Math.abs(q.x + offx - (tx - 0)) + 1, d - TOTAL > -20 ? 7 : 0);
+      wake();
+    });
+    var endDrag = function (e, cancel) {
+      if (dragId !== e.pointerId) return;
+      var did = pulled > 24;
+      dragId = null; cord.classList.remove('drag');
+      try { cord.releasePointerCapture(e.pointerId); } catch (x) {}
+      if (!cancel && did) { skipClick = true; toggleTheme(); }
+      else if (pulled > 4) skipClick = true;
+      pts[N].px = pts[N].x; pts[N].py = pts[N].y - 4;   /* recoil */
+      wake();
+    };
+    cord.addEventListener('pointerup', function (e) { endDrag(e, false); });
+    cord.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+  }
   cord.addEventListener('click', function () {
-    if (maxDy > 3 && maxDy < 14) { maxDy = 0; return; }      /* a short, aborted drag */
-    maxDy = 0;
-    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    if (!reduce) { cord.style.setProperty('--pull', '22px'); setTimeout(function () { cord.style.setProperty('--pull', '0px'); }, 120); }
+    if (skipClick) { skipClick = false; return; }
+    toggleTheme();
+    if (!reduce) { pts[N].py = pts[N].y - 12; pts[N - 3].px = pts[N - 3].x - 2; wake(); }
   });
 
   /* ---------- local time ---------- */
@@ -1009,7 +1155,7 @@
     var origSet = root.setAttribute;
     root.setAttribute = function (name, value) {
       if (name === 'data-theme' && root.classList.contains('ready') && root.getAttribute('data-theme') !== value) {
-        var x = window.innerWidth - 30, y = 40;
+        var x = window.innerWidth - 58, y = 60;
         var vt = document.startViewTransition(function () { origSet.call(root, name, value); });
         vt.ready.then(function () {
           var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
